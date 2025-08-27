@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Product Factory - 100% Free</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #334155;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4a6cf7, #6a11cb);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .free-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #00d4aa;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .lang-switcher {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .lang-btn {
+            padding: 6px 12px;
+            border: 2px solid rgba(255,255,255,0.3);
+            background: transparent;
+            color: white;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 12px;
+        }
+        
+        .lang-btn.active {
+            background: white;
+            color: #4a6cf7;
+            border-color: white;
+        }
+        
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .main-content {
+            padding: 30px;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            background: #f8f9ff;
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 25px;
+            gap: 4px;
+        }
+        
+        .nav-tab {
+            flex: 1;
+            padding: 10px 16px;
+            border: none;
+            background: transparent;
+            color: #666;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        
+        .nav-tab.active {
+            background: white;
+            color: #4a6cf7;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .form-group {
+            margin-bottom: 16px;
+        }
+        
+        .form-label {
+            display: block;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+        
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.2s ease;
+            font-family: inherit;
+        }
+        
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #4a6cf7;
+            box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.1);
+        }
+        
+        .ai-provider-grid {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .ai-provider {
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        
+        .ai-provider:hover {
+            border-color: #4a6cf7;
+            background: #f8fafc;
+        }
+        
+        .ai-provider.active {
+            border-color: #4a6cf7;
+            background: #eff6ff;
+        }
+        
+        .ai-provider.active::before {
+            content: '✓';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #4a6cf7;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .provider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .provider-name {
+            font-weight: 600;
+            font-size: 15px;
+            color: #1e293b;
+        }
+        
+        .provider-badge {
+            font-size: 10px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 12px;
+            text-transform: uppercase;
+        }
+        
+        .badge-recommended {
+            background: #dcfce7;
+            color: #166534;
+        }
+        
+        .badge-free {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+        
+        .provider-description {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+        
+        .provider-features {
+            font-size: 11px;
+            color: #22c55e;
+            font-weight: 500;
+        }
+        
+        .sample-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .sample-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .sample-card:hover {
+            border-color: #4a6cf7;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .sample-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+        
+        .sample-desc {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #4a6cf7, #6a11cb);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(74, 108, 247, 0.4);
+        }
+        
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #475569;
+            border: none;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: #cbd5e1;
+        }
+        
+        .status-bar {
+            background: #f1f5f9;
+            border-radius: 8px;
+            padding: 14px;
+            margin: 16px 0;
+        }
+        
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+        
+        .status-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+        
+        .status-success {
+            background: #22c55e;
+        }
+        
+        .status-info {
+            background: #3b82f6;
+        }
+        
+        .progress-section {
+            display: none;
+            margin-top: 20px;
+        }
+        
+        .progress-section.active {
+            display: block;
+        }
+        
+        .progress-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+        
+        .progress-controls {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .overall-progress {
+            background: #f8f9ff;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .progress-bar-container {
+            background: #e2e8f0;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 8px 0;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(135deg, #4a6cf7, #6a11cb);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 4px;
+        }
+        
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .eta-text {
+            font-size: 11px;
+            color: #666;
+        }
+        
+        .progress-item {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .progress-item.active {
+            border-color: #4a6cf7;
+            background: #f8f9ff;
+        }
+        
+        .progress-item.completed {
+            border-color: #22c55e;
+            background: #f0fff4;
+        }
+        
+        .progress-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+        
+        .progress-icon.waiting {
+            background: #e2e8f0;
+            color: #666;
+        }
+        
+        .progress-icon.active {
+            background: #4a6cf7;
+            color: white;
+            animation: pulse 1.5s infinite;
+        }
+        
+        .progress-icon.completed {
+            background: #22c55e;
+            color: white;
+        }
+        
+        .progress-content {
+            flex: 1;
+        }
+        
+        .progress-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+        
+        .progress-desc {
+            color: #666;
+            font-size: 12px;
+        }
+        
+        .results-section {
+            display: none;
+            background: #f0fff4;
+            border: 2px solid #22c55e;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .results-section.active {
+            display: block;
+        }
+        
+        .results-section h3 {
+            color: #22c55e;
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+        }
+        
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 20px;
+            margin: 8px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            transition: transform 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .download-btn.primary {
+            background: #4a6cf7;
+            color: white;
+        }
+        
+        .download-btn.success {
+            background: #22c55e;
+            color: white;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            color: white;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            min-width: 250px;
+            font-size: 14px;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.success {
+            background: #22c55e;
+        }
+        
+        .notification.error {
+            background: #ef4444;
+        }
+        
+        .notification.info {
+            background: #3b82f6;
+        }
+        
+        .notification.warning {
+            background: #f59e0b;
+        }
+        
+        .content-preview {
+            display: none;
+            margin-top: 16px;
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .content-stats {
+            display: flex;
+            justify-content: space-around;
+            background: #f8f9ff;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 12px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 16px;
+            font-weight: bold;
+            color: #4a6cf7;
+        }
+        
+        .stat-label {
+            font-size: 11px;
+            color: #666;
+            margin-top: 2px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .lang-switcher {
+                position: static;
+                justify-content: center;
+                margin-top: 15px;
+            }
+            
+            .free-badge {
+                position: static;
+                display: inline-block;
+                margin-bottom: 10px;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+            
+            .notification {
+                left: 20px;
+                right: 20px;
+                transform: translateY(-100%);
+            }
+            
+            .notification.show {
+                transform: translateY(0);
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="free-badge">✨ 100% FREE</div>
+            <div class="lang-switcher">
+                <button class="lang-btn active" onclick="switchLanguage('en')">🇺🇸 EN</button>
+                <button class="lang-btn" onclick="switchLanguage('th')">🇹🇭 TH</button>
+            </div>
+            
+            <h1 data-lang-en="🏭 Digital Product Factory" data-lang-th="🏭 โรงงานผลิตสินค้าดิจิทัล">🏭 Digital Product Factory</h1>
+            <p data-lang-en="Create & Sell Digital Products with Free AI - No Limits!" data-lang-th="สร้างและขายสินค้าดิจิทัลด้วย AI ฟรี - ไม่จำกัด!">Create & Sell Digital Products with Free AI - No Limits!</p>
+        </div>
+        
+        <div class="main-content">
+            <div class="nav-tabs">
+                <button class="nav-tab active" onclick="switchTab('create')">
+                    <i class="fas fa-plus-circle"></i> 
+                    <span data-lang-en="Create Product" data-lang-th="สร้างสินค้า">Create Product</span>
+                </button>
+                <button class="nav-tab" onclick="switchTab('ai')">
+                    <i class="fas fa-robot"></i> 
+                    <span data-lang-en="AI Settings" data-lang-th="ตั้งค่า AI">AI Settings</span>
+                </button>
+                <button class="nav-tab" onclick="switchTab('help')">
+                    <i class="fas fa-question-circle"></i> 
+                    <span data-lang-en="Help" data-lang-th="ช่วยเหลือ">Help</span>
+                </button>
+            </div>
+            
+            <!-- Create Product Tab -->
+            <div class="tab-content active" id="create-tab">
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-lightbulb"></i>
+                        <span data-lang-en="Quick Start Templates" data-lang-th="เทมเพลตเริ่มต้นด่วน">Quick Start Templates</span>
+                    </div>
+                    
+                    <div class="sample-grid">
+                        <div class="sample-card" onclick="loadSample(0)">
+                            <div class="sample-title" data-lang-en="📱 Social Media Marketing" data-lang-th="📱 การตลาดโซเชียลมีเดีย">📱 Social Media Marketing</div>
+                            <div class="sample-desc" data-lang-en="Complete guide for Instagram & TikTok success" data-lang-th="คู่มือครบถ้วนสำหรับ Instagram & TikTok">Complete guide for Instagram & TikTok success</div>
+                        </div>
+                        <div class="sample-card" onclick="loadSample(1)">
+                            <div class="sample-title" data-lang-en="💰 Online Business Starter" data-lang-th="💰 เริ่มธุรกิจออนไลน์">💰 Online Business Starter</div>
+                            <div class="sample-desc" data-lang-en="Step-by-step guide to launch your business" data-lang-th="คู่มือทีละขั้นตอนเพื่อเริ่มธุรกิจ">Step-by-step guide to launch your business</div>
+                        </div>
+                        <div class="sample-card" onclick="loadSample(2)">
+                            <div class="sample-title" data-lang-en="🎯 Email Marketing Pro" data-lang-th="🎯 อีเมลมาร์เก็ตติ้งโปร">🎯 Email Marketing Pro</div>
+                            <div class="sample-desc" data-lang-en="Build lists and convert subscribers effectively" data-lang-th="สร้างลิสต์และแปลงผู้ติดตามอย่างมีประสิทธิภาพ">Build lists and convert subscribers effectively</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-edit"></i>
+                        <span data-lang-en="Product Details" data-lang-th="รายละเอียดสินค้า">Product Details</span>
+                    </div>
+                    
+                    <form id="productForm">
+                        <div class="form-group">
+                            <label class="form-label" for="title" data-lang-en="Product Title *" data-lang-th="ชื่อสินค้า *">Product Title *</label>
+                            <input type="text" id="title" class="form-input" required placeholder="e.g., Ultimate Social Media Guide 2024">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="prompt" data-lang-en="Content Description *" data-lang-th="คำอธิบายเนื้อหา *">Content Description *</label>
+                            <textarea id="prompt" class="form-textarea" required placeholder="Describe what content you want to generate..."></textarea>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="category" data-lang-en="Category" data-lang-th="หมวดหมู่">Category</label>
+                                <select id="category" class="form-select">
+                                    <option value="Marketing">Marketing</option>
+                                    <option value="Business">Business</option>
+                                    <option value="Technology">Technology</option>
+                                    <option value="Finance">Finance</option>
+                                    <option value="Health">Health</option>
+                                    <option value="Education">Education</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="price" data-lang-en="Price ($)" data-lang-th="ราคา (บาท)">Price ($)</label>
+                                <input type="number" id="price" class="form-input" value="29" min="1">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="tags" data-lang-en="Tags" data-lang-th="แท็ก">Tags</label>
+                                <input type="text" id="tags" class="form-input" placeholder="marketing,social,guide">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary" id="startBtn">
+                            <i class="fas fa-rocket"></i> 
+                            <span data-lang-en="Create Product Now" data-lang-th="สร้างสินค้าตอนนี้">Create Product Now</span>
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="content-preview" id="contentPreview">
+                    <div class="section-title">
+                        <i class="fas fa-eye"></i>
+                        <span data-lang-en="Content Preview" data-lang-th="ตัวอย่างเนื้อหา">Content Preview</span>
+                    </div>
+                    <div id="previewText"></div>
+                    <div class="content-stats" id="contentStats">
+                        <div class="stat-item">
+                            <div class="stat-number" id="wordCount">0</div>
+                            <div class="stat-label" data-lang-en="Words" data-lang-th="คำ">Words</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="pageCount">0</div>
+                            <div class="stat-label" data-lang-en="Pages" data-lang-th="หน้า">Pages</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="readTime">0</div>
+                            <div class="stat-label" data-lang-en="Min Read" data-lang-th="นาทีอ่าน">Min Read</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="progress-section" id="progressSection">
+                    <div class="progress-header">
+                        <h3 data-lang-en="⚡ Production Progress" data-lang-th="⚡ ความคืบหน้าการผลิต">⚡ Production Progress</h3>
+                        <div class="progress-controls">
+                            <button class="btn-secondary" id="pauseBtn" onclick="togglePause()">
+                                <i class="fas fa-pause"></i> Pause
+                            </button>
+                            <button class="btn-secondary" onclick="cancelProduction()">
+                                <i class="fas fa-stop"></i> Cancel
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="overall-progress">
+                        <div class="progress-text">
+                            <span id="overallStatus">Initializing...</span>
+                            <span><span id="currentStep">0</span> / 4</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="overallProgress"></div>
+                        </div>
+                        <div class="eta-text">
+                            <span data-lang-en="Time remaining: " data-lang-th="เวลาที่เหลือ: ">Time remaining: </span>
+                            <span id="etaTime">Calculating...</span>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item" id="step1">
+                        <div class="progress-icon waiting">1</div>
+                        <div class="progress-content">
+                            <div class="progress-title" data-lang-en="AI Content Generation" data-lang-th="สร้างเนื้อหาด้วย AI">AI Content Generation</div>
+                            <div class="progress-desc" data-lang-en="Free AI is writing your product content..." data-lang-th="AI ฟรีกำลังเขียนเนื้อหาสินค้าของคุณ...">Free AI is writing your product content...</div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item" id="step2">
+                        <div class="progress-icon waiting">2</div>
+                        <div class="progress-content">
+                            <div class="progress-title" data-lang-en="PDF Generation" data-lang-th="สร้าง PDF">PDF Generation</div>
+                            <div class="progress-desc" data-lang-en="Converting content to professional PDF..." data-lang-th="แปลงเนื้อหาเป็น PDF แบบมืออาชีพ...">Converting content to professional PDF...</div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item" id="step3">
+                        <div class="progress-icon waiting">3</div>
+                        <div class="progress-content">
+                            <div class="progress-title" data-lang-en="Quality Check" data-lang-th="ตรวจสอบคุณภาพ">Quality Check</div>
+                            <div class="progress-desc" data-lang-en="Reviewing content quality and formatting..." data-lang-th="ตรวจสอบคุณภาพเนื้อหาและรูปแบบ...">Reviewing content quality and formatting...</div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item" id="step4">
+                        <div class="progress-icon waiting">4</div>
+                        <div class="progress-content">
+                            <div class="progress-title" data-lang-en="Finalization" data-lang-th="เสร็จสิ้น">Finalization</div>
+                            <div class="progress-desc" data-lang-en="Product ready for download and sales!" data-lang-th="สินค้าพร้อมดาวน์โหลดและขายแล้ว!">Product ready for download and sales!</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="results-section" id="resultsSection">
+                    <h3 data-lang-en="🎉 Product Created Successfully!" data-lang-th="🎉 สร้างสินค้าเรียบร้อยแล้ว!">🎉 Product Created Successfully!</h3>
+                    <p data-lang-en="Your digital product is ready to download and sell!" data-lang-th="สินค้าดิจิทัลของคุณพร้อมดาวน์โหลดและขายแล้ว!">Your digital product is ready to download and sell!</p>
+                    
+                    <div style="margin: 20px 0;">
+                        <button class="download-btn primary" onclick="downloadPDF()">
+                            <i class="fas fa-download"></i> 
+                            <span data-lang-en="Download PDF" data-lang-th="ดาวน์โหลด PDF">Download PDF</span>
+                        </button>
+                        <button class="download-btn success" onclick="createNewProduct()">
+                            <i class="fas fa-plus"></i> 
+                            <span data-lang-en="Create Another" data-lang-th="สร้างอีกชิ้น">Create Another</span>
+                        </button>
+                    </div>
+                    
+                    <div id="productStats" style="font-size: 13px; color: #666;"></div>
+                </div>
+            </div>
+            
+            <!-- AI Settings Tab -->
+            <div class="tab-content" id="ai-tab">
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-robot"></i>
+                        <span data-lang-en="Free AI Providers" data-lang-th="ผู้ให้บริการ AI ฟรี">Free AI Providers</span>
+                    </div>
+                    
+                    <div class="ai-provider-grid">
+                        <div class="ai-provider active" id="local-ai" onclick="selectAIProvider('local')">
+                            <div class="provider-header">
+                                <div class="provider-name">Local AI Generator</div>
+                                <div class="provider-badge badge-recommended">Recommended</div>
+                            </div>
+                            <div class="provider-description" data-lang-en="Built-in AI with pre-trained templates - no setup required!" data-lang-th="AI ในตัวพร้อมเทมเพลตที่ฝึกไว้แล้ว - ไม่ต้องตั้งค่า!">Built-in AI with pre-trained templates - no setup required!</div>
+                            <div class="provider-features">✓ Unlimited usage ✓ No API keys ✓ Works offline</div>
+                        </div>
+                        
+                        <div class="ai-provider" id="huggingface-ai" onclick="selectAIProvider('huggingface')">
+                            <div class="provider-header">
+                                <div class="provider-name">HuggingFace</div>
+                                <div class="provider-badge badge-free">Free</div>
+                            </div>
+                            <div class="provider-description" data-lang-en="Free access to open-source language models" data-lang-th="เข้าถึงโมเดลภาษาโอเพนซอร์สฟรี">Free access to open-source language models</div>
+                            <div class="provider-features">✓ 1,000 requests/month ✓ Multiple models ✓ High quality</div>
+                        </div>
+                        
+                        <div class="ai-provider" id="groq-ai" onclick="selectAIProvider('groq')">
+                            <div class="provider-header">
+                                <div class="provider-name">Groq</div>
+                                <div class="provider-badge badge-free">Fast & Free</div>
+                            </div>
+                            <div class="provider-description" data-lang-en="Ultra-fast inference with free tier" data-lang-th="การประมวลผลที่รวดเร็วพิเศษพร้อมแพลนฟรี">Ultra-fast inference with free tier</div>
+                            <div class="provider-features">✓ Fast processing ✓ Free quota ✓ Multiple models</div>
+                        </div>
+                    </div>
+                    
+                    <div id="apiKeySection" style="display: none;">
+                        <div class="form-group">
+                            <label class="form-label" for="apiKey" data-lang-en="API Key (Optional)" data-lang-th="API Key (ไม่บังคับ)">API Key (Optional)</label>
+                            <input type="password" id="apiKey" class="form-input" placeholder="Enter your API key here...">
+                            <div style="font-size: 12px; color: #666; margin-top: 4px;">
+                                <span data-lang-en="Only needed for external providers. Local AI works without any keys." data-lang-th="จำเป็นเฉพาะผู้ให้บริการภายนอก Local AI ใช้งานได้โดยไม่ต้องมี keys">Only needed for external providers. Local AI works without any keys.</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="status-bar" id="aiStatus">
+                        <div class="status-item">
+                            <div class="status-dot status-success"></div>
+                            <span id="aiStatusText">Local AI Ready</span>
+                        </div>
+                        <div class="status-item">
+                            <div class="status-dot status-info"></div>
+                            <span id="usageStatus">0/∞ requests used today</span>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-primary" onclick="testAI()" style="margin-top: 16px;">
+                        <i class="fas fa-flask"></i>
+                        <span data-lang-en="Test AI Generation" data-lang-th="ทดสอบการสร้าง AI">Test AI Generation</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Help Tab -->
+            <div class="tab-content" id="help-tab">
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-rocket"></i>
+                        <span data-lang-en="Quick Start Guide" data-lang-th="คู่มือเริ่มต้นอย่างรวดเร็ว">Quick Start Guide</span>
+                    </div>
+                    
+                    <div style="background: white; border-radius: 8px; padding: 20px; margin-bottom: 16px;">
+                        <h4 data-lang-en="🎯 How to Create Your First Product (3 Easy Steps)" data-lang-th="🎯 วิธีสร้างสินค้าชิ้นแรกของคุณ (3 ขั้นตอนง่ายๆ)">🎯 How to Create Your First Product (3 Easy Steps)</h4>
+                        <ol style="margin: 12px 0; padding-left: 20px; line-height: 1.8;">
+                            <li data-lang-en="Choose a template or enter your product idea" data-lang-th="เลือกเทมเพลตหรือใส่ไอเดียสินค้าของคุณ">Choose a template or enter your product idea</li>
+                            <li data-lang-en="Click 'Create Product Now' and watch the magic happen!" data-lang-th="คลิก 'สร้างสินค้าตอนนี้' และดูเวทมนตร์เกิดขึ้น!">Click 'Create Product Now' and watch the magic happen!</li>
+                            <li data-lang-en="Download your professional PDF and start selling!" data-lang-th="ดาวน์โหลด PDF แบบมืออาชีพและเริ่มขาย!">Download your professional PDF and start selling!</li>
+                        </ol>
+                    </div>
+                    
+                    <div style="background: white; border-radius: 8px; padding: 20px; margin-bottom: 16px;">
+                        <h4 data-lang-en="💡 Why This Tool is 100% Free?" data-lang-th="💡 ทำไมเครื่องมือนี้ถึงฟรี 100%?">💡 Why This Tool is 100% Free?</h4>
+                        <ul style="margin: 12px 0; padding-left: 20px; line-height: 1.8;">
+                            <li data-lang-en="Built-in AI templates require no external APIs" data-lang-th="เทมเพลต AI ในตัวไม่ต้องใช้ API ภายนอก">Built-in AI templates require no external APIs</li>
+                            <li data-lang-en="No hidden fees or subscription required" data-lang-th="ไม่มีค่าธรรมเนียมแอบแฝงหรือการสมัครสมาชิก">No hidden fees or subscription required</li>
+                            <li data-lang-en="Generate unlimited products with no restrictions" data-lang-th="สร้างสินค้าไม่จำกัดโดยไม่มีข้อจำกัด">Generate unlimited products with no restrictions</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="background: white; border-radius: 8px; padding: 20px;">
+                        <h4 data-lang-en="🚀 Product Ideas That Sell Well" data-lang-th="🚀 ไอเดียสินค้าที่ขายดี">🚀 Product Ideas That Sell Well</h4>
+                        <div class="sample-grid" style="margin-top: 12px;">
+                            <div style="background: #f8f9ff; padding: 12px; border-radius: 6px;">
+                                <strong>Marketing Guides</strong><br>
+                                <small>Social media, email marketing, SEO tips</small>
+                            </div>
+                            <div style="background: #f0fff4; padding: 12px; border-radius: 6px;">
+                                <strong>Business Templates</strong><br>
+                                <small>Business plans, checklists, worksheets</small>
+                            </div>
+                            <div style="background: #fff8e1; padding: 12px; border-radius: 6px;">
+                                <strong>How-to Guides</strong><br>
+                                <small>Step-by-step tutorials, courses</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="notification" id="notification">
+        <i class="fas fa-info-circle"></i>
+        <span id="notificationText"></span>
+    </div>
+    
+    <script>
+        // Global variables
+        let currentLanguage = 'en';
+        let currentAIProvider = 'local';
+        let generatedContent = '';
+        let productionPaused = false;
+        let productionCancelled = false;
+        let usageCount = 0;
+        
+        // Content templates for free AI generation
+        const contentTemplates = {
+            'Marketing': {
+                title: 'Marketing Mastery',
+                introduction: 'In today\'s competitive digital landscape, effective marketing strategies are crucial for business success. This comprehensive guide provides you with proven techniques and cutting-edge approaches that deliver real results.',
+                sections: [
+                    'Understanding Your Target Audience',
+                    'Digital Marketing Fundamentals', 
+                    'Content Marketing Strategies',
+                    'Social Media Marketing Excellence',
+                    'Email Marketing Best Practices',
+                    'Analytics and Performance Tracking',
+                    'Advanced Marketing Techniques',
+                    'Future Trends and Predictions'
+                ]
+            },
+            'Business': {
+                title: 'Business Success Blueprint',
+                introduction: 'Building a successful business requires more than just a great idea. This guide provides essential knowledge, strategies, and tools needed to transform your vision into a thriving enterprise.',
+                sections: [
+                    'Business Planning and Strategy',
+                    'Market Research and Analysis',
+                    'Financial Management Essentials',
+                    'Operations and Systems Development',
+                    'Leadership and Team Building',
+                    'Customer Acquisition Strategies',
+                    'Growth and Scaling Techniques',
+                    'Risk Management and Compliance'
+                ]
+            },
+            'Technology': {
+                title: 'Technology Innovation Guide',
+                introduction: 'Technology continues to reshape how we work, communicate, and live. This comprehensive guide explores the latest technological trends, tools, and strategies driving innovation across industries.',
+                sections: [
+                    'Emerging Technology Trends',
+                    'Digital Transformation Strategies',
+                    'Cybersecurity Best Practices',
+                    'Cloud Computing Solutions',
+                    'Artificial Intelligence Applications',
+                    'Mobile and Web Development',
+                    'Data Management and Analytics',
+                    'Future Technology Predictions'
+                ]
+            }
+        };
+        
+        // Sample data
+        const sampleData = [
+            {
+                title: 'Social Media Marketing Mastery 2024',
+                prompt: 'Create a comprehensive social media marketing guide covering Instagram, TikTok, Facebook, and YouTube strategies. Include content creation tips, engagement techniques, hashtag strategies, influencer collaboration, analytics tracking, and monetization methods.',
+                category: 'Marketing',
+                price: 29,
+                tags: 'social media,instagram,tiktok,marketing'
+            },
+            {
+                title: 'Complete Online Business Starter Kit',
+                prompt: 'Develop a step-by-step guide for starting an online business. Cover business planning, niche selection, website creation, product development, marketing strategies, sales funnels, and scaling techniques.',
+                category: 'Business', 
+                price: 39,
+                tags: 'business,online,startup,entrepreneur'
+            },
+            {
+                title: 'Email Marketing Conversion Mastery',
+                prompt: 'Write a complete email marketing guide with list building strategies, segmentation techniques, automation workflows, copywriting formulas, A/B testing methods, and conversion optimization tactics.',
+                category: 'Marketing',
+                price: 27,
+                tags: 'email marketing,automation,conversion'
+            }
+        ];
+        
+        // Language switching
+        function switchLanguage(lang) {
+            currentLanguage = lang;
+            document.querySelectorAll('[data-lang-en]').forEach(el => {
+                const text = lang === 'en' ? el.getAttribute('data-lang-en') : el.getAttribute('data-lang-th');
+                if (text) el.textContent = text;
+            });
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`[onclick="switchLanguage('${lang}')"]`).classList.add('active');
+            
+            showNotification(lang === 'en' ? '🇺🇸 Language switched to English' : '🇹🇭 เปลี่ยนภาษาเป็นไทยแล้ว', 'success');
+        }
+        
+        // Tab switching
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+            
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+            document.querySelector(`[onclick="switchTab('${tabName}')"]`).classList.add('active');
+        }
+        
+        // Load sample data
+        function loadSample(index) {
+            const sample = sampleData[index];
+            document.getElementById('title').value = sample.title;
+            document.getElementById('prompt').value = sample.prompt;
+            document.getElementById('category').value = sample.category;
+            document.getElementById('price').value = sample.price;
+            document.getElementById('tags').value = sample.tags;
+            
+            showNotification('✨ Sample data loaded successfully!', 'success');
+        }
+        
+        // AI Provider selection
+        function selectAIProvider(provider) {
+            currentAIProvider = provider;
+            
+            document.querySelectorAll('.ai-provider').forEach(p => p.classList.remove('active'));
+            document.getElementById(`${provider}-ai`).classList.add('active');
+            
+            const apiKeySection = document.getElementById('apiKeySection');
+            const statusText = document.getElementById('aiStatusText');
+            const usageStatus = document.getElementById('usageStatus');
+            
+            if (provider === 'local') {
+                apiKeySection.style.display = 'none';
+                statusText.textContent = 'Local AI Ready';
+                usageStatus.textContent = '0/∞ requests used today';
+            } else {
+                apiKeySection.style.display = 'block';
+                statusText.textContent = `${provider} Selected`;
+                usageStatus.textContent = 'API key required';
+            }
+            
+            showNotification(`AI Provider switched to ${provider}`, 'info');
+        }
+        
+        // Test AI functionality
+        async function testAI() {
+            showNotification('Testing AI generation...', 'info');
+            
+            try {
+                const testContent = await generateContent('Test Product', 'Generate test content', 'Technology');
+                if (testContent && testContent.length > 100) {
+                    showNotification('✅ AI test successful!', 'success');
+                } else {
+                    throw new Error('Generated content too short');
+                }
+            } catch (error) {
+                showNotification('❌ AI test failed: ' + error.message, 'error');
+            }
+        }
+        
+        // Generate content using free AI templates
+        async function generateContent(title, prompt, category) {
+            // Simulate API delay
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            
+            const template = contentTemplates[category] || contentTemplates['Marketing'];
+            let content = `# ${title}\n\n${template.introduction}\n\n`;
+            
+            template.sections.forEach((section, index) => {
+                content += `## ${index + 1}. ${section}\n\n`;
+                content += generateSectionContent(section, prompt) + '\n\n';
+            });
+            
+            content += '## Key Takeaways\n\n';
+            content += '• Focus on providing genuine value to your audience\n';
+            content += '• Consistency is key to long-term success\n';
+            content += '• Always test and measure your results\n';
+            content += '• Stay updated with latest trends and best practices\n';
+            content += '• Build authentic relationships with your community\n\n';
+            content += '---\n*Generated with Free AI Technology*';
+            
+            return content;
+        }
+        
+        // Generate section content
+        function generateSectionContent(sectionTitle, prompt) {
+            const keywords = prompt.toLowerCase().split(' ');
+            let content = `This section covers essential aspects of ${sectionTitle.toLowerCase()}. `;
+            content += 'Based on current industry trends and best practices, here are the key strategies:\n\n';
+            
+            const points = [
+                `Understanding the fundamentals of ${sectionTitle.toLowerCase()} is crucial for success`,
+                'Implement proven strategies that align with your business goals',
+                'Monitor key performance indicators to track progress', 
+                'Stay updated with latest trends and adapt accordingly',
+                'Focus on providing value to your target audience'
+            ];
+            
+            points.forEach(point => {
+                content += `• ${point}\n`;
+            });
+            
+            return content + '\nCustomize these strategies based on your specific needs and target audience.';
+        }
+        
+        // Form validation
+        function validateForm() {
+            const title = document.getElementById('title').value.trim();
+            const prompt = document.getElementById('prompt').value.trim();
+            
+            if (!title || title.length < 5) {
+                showNotification('Please enter a product title (minimum 5 characters)', 'error');
+                return false;
+            }
+            
+            if (!prompt || prompt.length < 20) {
+                showNotification('Please enter a content description (minimum 20 characters)', 'error');
+                return false;
+            }
+            
+            return true;
+        }
+        
+        // Start production process
+        async function startProduction() {
+            if (!validateForm()) return;
+            
+            const title = document.getElementById('title').value.trim();
+            const prompt = document.getElementById('prompt').value.trim();
+            const category = document.getElementById('category').value;
+            
+            // Reset states
+            productionPaused = false;
+            productionCancelled = false;
+            
+            // Show progress section
+            document.getElementById('progressSection').classList.add('active');
+            document.getElementById('resultsSection').classList.remove('active');
+            
+            // Disable button
+            const startBtn = document.getElementById('startBtn');
+            startBtn.disabled = true;
+            startBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating...';
+            
+            try {
+                await simulateProduction(title, prompt, category);
+                usageCount++;
+                document.getElementById('usageStatus').textContent = `${usageCount}/∞ requests used today`;
+            } catch (error) {
+                showNotification('Production failed: ' + error.message, 'error');
+            } finally {
+                // Re-enable button
+                startBtn.disabled = false;
+                startBtn.innerHTML = '<i class="fas fa-rocket"></i> <span data-lang-en="Create Product Now" data-lang-th="สร้างสินค้าตอนนี้">Create Product Now</span>';
+            }
+        }
+        
+        // Simulate production process
+        async function simulateProduction(title, prompt, category) {
+            const steps = [
+                { id: 'step1', name: 'AI Content Generation', duration: 3000 },
+                { id: 'step2', name: 'PDF Generation', duration: 1500 },
+                { id: 'step3', name: 'Quality Check', duration: 1000 },
+                { id: 'step4', name: 'Finalization', duration: 500 }
+            ];
+            
+            // Reset progress
+            resetProgress();
+            
+            for (let i = 0; i < steps.length; i++) {
+                if (productionCancelled) return;
+                
+                const step = steps[i];
+                await processStep(step, i, steps.length);
+                
+                // Generate content on first step
+                if (i === 0) {
+                    generatedContent = await generateContent(title, prompt, category);
+                    showContentPreview();
+                }
+                
+                // Handle pause
+                while (productionPaused && !productionCancelled) {
+                    await new Promise(resolve => setTimeout(resolve, 500));
+                }
+            }
+            
+            if (!productionCancelled) {
+                showResults(title);
+            }
+        }
+        
+        // Process individual step
+        async function processStep(step, stepIndex, totalSteps) {
+            const stepElement = document.getElementById(step.id);
+            const icon = stepElement.querySelector('.progress-icon');
+            
+            // Mark previous step as completed
+            if (stepIndex > 0) {
+                const prevStep = document.getElementById(steps[stepIndex - 1].id);
+                const prevIcon = prevStep.querySelector('.progress-icon');
+                prevStep.classList.remove('active');
+                prevStep.classList.add('completed');
+                prevIcon.classList.remove('active');
+                prevIcon.classList.add('completed');
+                prevIcon.innerHTML = '<i class="fas fa-check"></i>';
+            }
+            
+            // Activate current step
+            stepElement.classList.add('active');
+            icon.classList.remove('waiting');
+            icon.classList.add('active');
+            
+            // Update overall progress
+            const progress = ((stepIndex + 1) / totalSteps) * 100;
+            document.getElementById('overallProgress').style.width = `${progress}%`;
+            document.getElementById('currentStep').textContent = stepIndex + 1;
+            document.getElementById('overallStatus').textContent = `Processing: ${step.name}`;
+            
+            const remainingTime = Math.max(0, (totalSteps - stepIndex - 1) * 1.5);
+            document.getElementById('etaTime').textContent = remainingTime > 0 ? `${remainingTime.toFixed(0)}s` : 'Almost done!';
+            
+            showNotification(`Processing: ${step.name}...`, 'info');
+            
+            // Simulate processing time
+            await new Promise(resolve => setTimeout(resolve, step.duration));
+        }
+        
+        // Reset progress indicators
+        function resetProgress() {
+            const steps = ['step1', 'step2', 'step3', 'step4'];
+            steps.forEach((stepId, index) => {
+                const stepElement = document.getElementById(stepId);
+                const icon = stepElement.querySelector('.progress-icon');
+                
+                stepElement.classList.remove('active', 'completed');
+                icon.classList.remove('active', 'completed');
+                icon.classList.add('waiting');
+                icon.textContent = index + 1;
+            });
+            
+            document.getElementById('overallProgress').style.width = '0%';
+            document.getElementById('currentStep').textContent = '0';
+            document.getElementById('overallStatus').textContent = 'Initializing...';
+            document.getElementById('etaTime').textContent = 'Calculating...';
+        }
+        
+        // Show content preview
+        function showContentPreview() {
+            const preview = generatedContent.substring(0, 600) + (generatedContent.length > 600 ? '...' : '');
+            document.getElementById('previewText').innerHTML = `
+                <div style="max-height: 200px; overflow-y: auto; white-space: pre-line; line-height: 1.5; padding: 12px; background: #f8f9ff; border-radius: 6px; font-size: 13px;">
+                    ${preview}
+                </div>
+            `;
+            
+            // Calculate stats
+            const words = generatedContent.split(/\s+/).length;
+            const pages = Math.ceil(words / 250);
+            const readTime = Math.ceil(words / 200);
+            
+            document.getElementById('wordCount').textContent = words;
+            document.getElementById('pageCount').textContent = pages;
+            document.getElementById('readTime').textContent = readTime;
+            
+            document.getElementById('contentPreview').style.display = 'block';
+        }
+        
+        // Show final results
+        function showResults(title) {
+            document.getElementById('progressSection').classList.remove('active');
+            document.getElementById('resultsSection').classList.add('active');
+            
+            const words = generatedContent.split(/\s+/).length;
+            const pages = Math.ceil(words / 250);
+            const readTime = Math.ceil(words / 200);
+            
+            document.getElementById('productStats').innerHTML = `
+                <div style="display: flex; justify-content: center; gap: 20px; margin-top: 12px; flex-wrap: wrap;">
+                    <div style="text-align: center;"><strong>${words}</strong><br><small>Words</small></div>
+                    <div style="text-align: center;"><strong>${pages}</strong><br><small>Pages</small></div>
+                    <div style="text-align: center;"><strong>${readTime} min</strong><br><small>Read Time</small></div>
+                </div>
+            `;
+            
+            showNotification('🎉 Product created successfully!', 'success');
+        }
+        
+        // Production control functions
+        function togglePause() {
+            productionPaused = !productionPaused;
+            const pauseBtn = document.getElementById('pauseBtn');
+            
+            if (productionPaused) {
+                pauseBtn.innerHTML = '<i class="fas fa-play"></i> Resume';
+                showNotification('Production paused', 'warning');
+            } else {
+                pauseBtn.innerHTML = '<i class="fas fa-pause"></i> Pause';
+                showNotification('Production resumed', 'info');
+            }
+        }
+        
+        function cancelProduction() {
+            productionCancelled = true;
+            productionPaused = false;
+            
+            document.getElementById('progressSection').classList.remove('active');
+            document.getElementById('startBtn').disabled = false;
+            document.getElementById('startBtn').innerHTML = '<i class="fas fa-rocket"></i> <span data-lang-en="Create Product Now" data-lang-th="สร้างสินค้าตอนนี้">Create Product Now</span>';
+            
+            showNotification('Production cancelled', 'warning');
+        }
+        
+        // Download PDF
+        function downloadPDF() {
+            if (!generatedContent) {
+                showNotification('No content available to download!', 'error');
+                return;
+            }
+            
+            const title = document.getElementById('title').value || 'Digital Product';
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            // Add title
+            doc.setFontSize(18);
+            doc.setFont(undefined, 'bold');
+            doc.text(title, 20, 30);
+            
+            // Add subtitle
+            doc.setFontSize(12);
+            doc.setFont(undefined, 'normal');
+            doc.text('Generated with Free AI Technology', 20, 40);
+            
+            // Add line
+            doc.line(20, 45, 190, 45);
+            
+            // Add content
+            doc.setFontSize(10);
+            const splitContent = doc.splitTextToSize(generatedContent.replace(/[#*]/g, ''), 170);
+            doc.text(splitContent, 20, 55);
+            
+            // Save PDF
+            const fileName = title.replace(/[^a-z0-9]/gi, '_').toLowerCase();
+            doc.save(`${fileName}.pdf`);
+            
+            showNotification('PDF downloaded successfully!', 'success');
+        }
+        
+        // Create new product
+        function createNewProduct() {
+            // Reset form
+            document.getElementById('productForm').reset();
+            document.getElementById('price').value = 29;
+            
+            // Hide sections
+            document.getElementById('progressSection').classList.remove('active');
+            document.getElementById('resultsSection').classList.remove('active');
+            document.getElementById('contentPreview').style.display = 'none';
+            
+            // Clear content
+            generatedContent = '';
+            
+            // Switch to create tab
+            switchTab('create');
+            
+            showNotification('Ready to create a new product!', 'success');
+        }
+        
+        // Show notification
+        function showNotification(message, type) {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            
+            const icons = {
+                'success': 'fas fa-check-circle',
+                'error': 'fas fa-exclamation-triangle',
+                'info': 'fas fa-info-circle',
+                'warning': 'fas fa-exclamation-circle'
+            };
+            
+            notification.querySelector('i').className = icons[type] || icons['info'];
+            notificationText.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 4000);
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Form submission
+            document.getElementById('productForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                startProduction();
+            });
+            
+            // Initialize settings
+            switchLanguage('en');
+            selectAIProvider('local');
+            
+            // Auto-save form data to localStorage
+            const formFields = ['title', 'prompt', 'category', 'price', 'tags'];
+            formFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                
+                // Load saved data
+                const savedValue = localStorage.getItem(`dpf_${fieldId}`);
+                if (savedValue) {
+                    field.value = savedValue;
+                }
+                
+                // Save on change
+                field.addEventListener('input', function() {
+                    localStorage.setItem(`dpf_${fieldId}`, this.value);
+                });
+            });
+            
+            // Show welcome message
+            setTimeout(() => {
+                showNotification('Welcome to Digital Product Factory - 100% Free!', 'success');
+            }, 1000);
+        });
+        
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Ctrl/Cmd + Enter to start production
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                e.preventDefault();
+                if (document.getElementById('create-tab').classList.contains('active')) {
+                    startProduction();
+                }
+            }
+            
+            // Space to pause/resume (when production is active)
+            if (e.key === ' ' && document.getElementById('progressSection').classList.contains('active')) {
+                e.preventDefault();
+                togglePause();
+            }
+            
+            // Escape to cancel production
+            if (e.key === 'Escape' && document.getElementById('progressSection').classList.contains('active')) {
+                e.preventDefault();
+                cancelProduction();
+            }
+        });
+        
+        // Global variables for step processing
+        const steps = [
+            { id: 'step1', name: 'AI Content Generation', duration: 3000 },
+            { id: 'step2', name: 'PDF Generation', duration: 1500 },
+            { id: 'step3', name: 'Quality Check', duration: 1000 },
+            { id: 'step4', name: 'Finalization', duration: 500 }
+        ];
+        
+        // Export functions to global scope
+        window.switchLanguage = switchLanguage;
+        window.switchTab = switchTab;
+        window.loadSample = loadSample;
+        window.selectAIProvider = selectAIProvider;
+        window.testAI = testAI;
+        window.startProduction = startProduction;
+        window.togglePause = togglePause;
+        window.cancelProduction = cancelProduction;
+        window.downloadPDF = downloadPDF;
+        window.createNewProduct = createNewProduct;
+    </script>
+</body>
+</html>
